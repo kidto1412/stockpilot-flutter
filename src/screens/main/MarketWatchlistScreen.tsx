@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import NativeTradingChart from '@/components/NativeTradingChart';
+import MarketWatchlistCard from '@/components/MarketWatchlistCard';
 import {
   stockAnalyzerApi,
   type ChartCandle,
@@ -545,23 +546,22 @@ export const MarketWatchlistScreen = () => {
           {watchlistData.slice(0, 40).map((item, index) => (
             <Pressable
               key={`${item.symbol}-${item.lastUpdatedAt || index}`}
-              style={styles.listItem}
               onPress={() => handleOpenWatchlistChart(item)}
+              style={{
+                padding: 0,
+                backgroundColor: 'transparent',
+                elevation: 0,
+              }}
             >
-              <View style={styles.listItemHeader}>
-                <Text style={styles.symbol}>{item.symbol}</Text>
-                <Text style={styles.sourceBadge}>
-                  {item.source?.provider || 'DB'}
-                </Text>
-              </View>
-              <Text style={styles.meta}>
-                Close {Number(item.closePrice ?? 0).toFixed(0)} | Live{' '}
-                {Number(item.livePrice ?? item.closePrice ?? 0).toFixed(0)}
-              </Text>
-              <Text style={styles.meta}>
-                RSI {Number(item.indicators?.rsi ?? 0).toFixed(2)} | MACD Hist{' '}
-                {Number(item.indicators?.macdHistogram ?? 0).toFixed(2)}
-              </Text>
+              <MarketWatchlistCard
+                symbol={item.symbol}
+                closePrice={Number(item.closePrice ?? 0)}
+                livePrice={Number(item.livePrice ?? item.closePrice ?? 0)}
+                rsi={Number(item.indicators?.rsi ?? 0)}
+                macdHistogram={Number(item.indicators?.macdHistogram ?? 0)}
+                source={item.source?.provider || 'DB'}
+                updatedAt={item.lastUpdatedAt}
+              />
             </Pressable>
           ))}
         </View>

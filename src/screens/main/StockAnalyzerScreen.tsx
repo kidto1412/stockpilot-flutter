@@ -38,6 +38,7 @@ import type {
 } from '@/types/stock-analyzer';
 import { StockRecommendation, TradingStyle } from '@/types/stock-analyzer';
 import NativeTradingChart from '@/components/NativeTradingChart';
+import RecommendationListCard from '@/components/RecommendationListCard';
 
 type ViewMode = 'quick' | 'manual' | 'market' | 'intelligence';
 type LiquidityMode = 'BULLISH' | 'BEARISH' | 'NONE';
@@ -1163,63 +1164,17 @@ export const StockAnalyzerScreen = () => {
             })}
           </View>
 
-          {selectedRecommendation && (
-            <>
-              <View style={styles.detailCard}>
-                <Text style={styles.detailTitle}>
-                  Strategy {selectedRecommendation.stock.symbol}
-                </Text>
-                <Text style={styles.detailItem}>
-                  Entry: {formatIDR(selectedRecommendation.strategy.entryPrice)}
-                </Text>
-                <Text style={styles.detailItem}>
-                  TP1: {formatIDR(selectedRecommendation.strategy.takeProfit1)}
-                </Text>
-                <Text style={styles.detailItem}>
-                  TP2: {formatIDR(selectedRecommendation.strategy.takeProfit2)}
-                </Text>
-                <Text style={styles.detailItem}>
-                  Trailing Stop:{' '}
-                  {formatIDR(selectedRecommendation.strategy.trailingStop)}
-                </Text>
-                <Text style={styles.detailItem}>
-                  Cut Loss: {formatIDR(selectedRecommendation.strategy.cutLoss)}
-                </Text>
-                <Text style={styles.detailRule}>
-                  {selectedRecommendation.strategy.entryRule}
-                </Text>
-              </View>
-
-              <View style={styles.reasonCard}>
-                <Text style={styles.sectionTitle}>Reasons</Text>
-                {selectedRecommendation.reasons.map(reason => (
-                  <Text style={styles.reasonText} key={reason}>
-                    • {reason}
-                  </Text>
-                ))}
-              </View>
-
-              <View style={styles.tradingViewCard}>
-                <Text style={styles.tvSymbol}>
-                  Symbol: {selectedRecommendation.tradingViewSymbol}
-                </Text>
-                <Text style={styles.tvIndicators}>
-                  Indicators:{' '}
-                  {selectedRecommendation.activeIndicators.join(', ')}
-                </Text>
-                <Pressable
-                  style={styles.tvButton}
-                  onPress={() =>
-                    openNativeChart(selectedRecommendation.stock.symbol)
-                  }
-                >
-                  <Text style={styles.tvButtonText}>
-                    Buka Native Chart di App
-                  </Text>
-                </Pressable>
-              </View>
-            </>
-          )}
+          {/* List rekomendasi saham modern */}
+          <View style={{ marginTop: 8 }}>
+            {recommendations
+              .filter(rec => rec.style === selectedStyle)
+              .map(rec => (
+                <RecommendationListCard
+                  key={rec.stock.symbol + rec.action}
+                  recommendation={rec}
+                />
+              ))}
+          </View>
         </>
       )}
 

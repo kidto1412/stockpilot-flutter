@@ -1,0 +1,32 @@
+name: stock_pilot_flutter
+description: Migrasi StockPilotApps ke Flutter dengan GetX Clean Architecture dan Dio
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  get: ^4.6.6
+  dio: ^5.8.0+1
+  get_storage: ^2.1.1
+  equatable: ^2.0.5
+  sse_client: ^0.1.0
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.2
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
